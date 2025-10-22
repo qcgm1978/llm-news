@@ -12,10 +12,15 @@ import { Ionicons } from '@expo/vector-icons';
 const { width } = Dimensions.get('window');
 
 const NewsCard = ({ news, onPress, companyColor }) => {
+  const [imageLoadError, setImageLoadError] = React.useState(false);
   // 截断内容以显示预览
   const truncateContent = (text, maxLength = 100) => {
     if (!text) return '';
     return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+  };
+  
+  const handleImageError = () => {
+    setImageLoadError(true);
   };
 
   return (
@@ -59,11 +64,12 @@ const NewsCard = ({ news, onPress, companyColor }) => {
             )}
           </View>
         </View>
-        {news.image ? (
+        {(news.image && !imageLoadError) ? (
           <Image 
             source={{ uri: news.image }} 
             style={styles.image}
             resizeMode="cover"
+            onError={handleImageError}
           />
         ) : (
           <View style={styles.imagePlaceholder}>
